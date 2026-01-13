@@ -143,6 +143,8 @@
       <path value="$PROJECT_DIR$/api/vendor/justinrainbow/json-schema" />
       <path value="$PROJECT_DIR$/api/vendor/friendsofphp/php-cs-fixer" />
       <path value="$PROJECT_DIR$/api/vendor/api-platform/serializer" />
+      <path value="$PROJECT_DIR$/api/vendor/doctrine/doctrine-fixtures-bundle" />
+      <path value="$PROJECT_DIR$/api/vendor/doctrine/data-fixtures" />
     </include_path>
   </component>
   <component name="PhpProjectSharedConfiguration" php_language_level="8.4" />
