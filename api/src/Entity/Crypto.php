@@ -56,7 +56,7 @@ use ApiPlatform\OpenApi\Model\Operation;
 #[Delete(
     uriTemplate: '/crypto/{id}',
     openapi: new Operation(
-        summary: 'Remove a crypto coin form favorites'
+        summary: 'Remove a crypto coin from favorites'
     ),
 )]
 
@@ -93,6 +93,7 @@ class Crypto
     private ?float $change = null;
 
     #[ORM\Column]
+    #[Groups(['crypto:read'])]
     private ?\DateTimeImmutable $updatedAt = null;
 
     public function getId(): ?int

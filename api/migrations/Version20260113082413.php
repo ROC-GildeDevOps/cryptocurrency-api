@@ -14,7 +14,7 @@ final class Version20260113082413 extends AbstractMigration
 {
     public function getDescription(): string
     {
-        return '';
+        return 'Added a alias and sort order to the crypto table';
     }
 
     public function up(Schema $schema): void

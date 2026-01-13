@@ -14,7 +14,7 @@ final class Version20260112115135 extends AbstractMigration
 {
     public function getDescription(): string
     {
-        return '';
+        return 'Create the crypto table';
     }
 
     public function up(Schema $schema): void
