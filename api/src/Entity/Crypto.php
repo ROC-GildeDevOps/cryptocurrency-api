@@ -5,6 +5,7 @@ namespace App\Entity;
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use App\Dto\Input\PostCryptoCoinInputDto;
 use App\Repository\CryptoRepository;
@@ -44,6 +45,14 @@ use ApiPlatform\OpenApi\Model\Operation;
     processor: PostCryptoProcessor::class
 )]
 
+#[Patch(
+    uriTemplate: '/crypto/{id}',
+    openapi: new Operation(
+        summary: 'Update crypto alias and sort order'
+    ),
+    denormalizationContext: ['groups' => ['crypto:write']]
+)]
+
 #[Delete(
     uriTemplate: '/crypto/{id}',
     openapi: new Operation(
@@ -66,6 +75,14 @@ class Crypto
     #[ORM\Column(length: 100)]
     #[Groups(['crypto:read'])]
     private ?string $name = null;
+
+    #[ORM\Column(length: 50, nullable: true)]
+    #[Groups(['crypto:read', 'crypto:write'])]
+    private ?string $alias = null;
+
+    #[ORM\Column(nullable: true)]
+    #[Groups(['crypto:read', 'crypto:write'])]
+    private ?int $sort = null;
 
     #[ORM\Column]
     #[Groups(['crypto:read'])]
@@ -103,6 +120,30 @@ class Crypto
     public function setName(string $name): static
     {
         $this->name = $name;
+
+        return $this;
+    }
+
+    public function getAlias(): ?string
+    {
+        return $this->alias;
+    }
+
+    public function setAlias(?string $alias): static
+    {
+        $this->alias = $alias;
+
+        return $this;
+    }
+
+    public function getSort(): ?int
+    {
+        return $this->sort;
+    }
+
+    public function setSort(?int $sort): static
+    {
+        $this->sort = $sort;
 
         return $this;
     }
